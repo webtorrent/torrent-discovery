@@ -17,3 +17,14 @@ test('lsd: ignore peers of other torrents', t => {
   t.deepEqual(peers, [['192.168.0.3:6881', 'lsd'], ['192.168.0.4:6881', 'lsd']])
   discovery.destroy(() => t.end())
 })
+
+test('lsd: an error is only a warning', t => {
+  const discovery = create()
+  const error = new Error('bind EADDRINUSE 0.0.0.0:6771')
+  discovery.on('error', err => t.fail(err))
+  discovery.on('warning', err => t.equal(err, error))
+  t.plan(2)
+
+  discovery.lsd.emit('error', error)
+  discovery.destroy(() => t.pass('destroyed'))
+})
