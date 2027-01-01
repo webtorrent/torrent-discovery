@@ -1,3 +1,10 @@
+## [11.0.22](https://github.com/webtorrent/torrent-discovery/compare/v11.0.21...v11.0.22) (2027-01-01)
+
+
+### Bug Fixes
+
+* **deps:** update dependency bittorrent-tracker to ^11.2.5 ([#198](https://github.com/webtorrent/torrent-discovery/issues/198)) ([22a331c](https://github.com/webtorrent/torrent-discovery/commit/22a331c42f63a57c8e9d0a4187651d63e484899c))
+
 ## [11.0.21](https://github.com/webtorrent/torrent-discovery/compare/v11.0.20...v11.0.21) (2026-05-25)
 
 
