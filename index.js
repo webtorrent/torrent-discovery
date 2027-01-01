@@ -51,6 +51,7 @@ class Discovery extends EventEmitter {
       this.emit('trackerAnnounce')
     }
     this._onLSDPeer = (peer, infoHash) => {
+      if (infoHash.toLowerCase() !== this.infoHash) return
       this.emit('peer', peer, 'lsd')
     }
 
