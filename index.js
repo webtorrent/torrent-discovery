@@ -51,6 +51,7 @@ class Discovery extends EventEmitter {
       this.emit('trackerAnnounce')
     }
     this._onLSDPeer = (peer, infoHash) => {
+      if (infoHash.toLowerCase() !== this.infoHash) return
       this.emit('peer', peer, 'lsd')
     }
 
@@ -147,7 +148,7 @@ class Discovery extends EventEmitter {
 
     if (this.lsd) {
       this.lsd.removeListener('warning', this._onWarning)
-      this.lsd.removeListener('error', this._onError)
+      this.lsd.removeListener('error', this._onWarning)
       this.lsd.removeListener('peer', this._onLSDPeer)
       tasks.push(cb => {
         this.lsd.destroy(cb)
@@ -214,7 +215,7 @@ class Discovery extends EventEmitter {
 
     const lsd = new LSD(opts)
     lsd.on('warning', this._onWarning)
-    lsd.on('error', this._onError)
+    lsd.on('error', this._onWarning) // the other sources still work without LSD
     lsd.on('peer', this._onLSDPeer)
     lsd.start()
     return lsd
